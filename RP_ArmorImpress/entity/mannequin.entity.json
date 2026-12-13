@@ -10,10 +10,18 @@
         "default": "textures/entity/armor_impress_mannequin"
       },
       "geometry": {
-        "default": "geometry.armor_impress.mannequin"
+        "default": "geometry.armor_impress.mannequin",
+        "helmet": "geometry.armor_impress.helmet",
+        "chestplate": "geometry.armor_impress.chestplate",
+        "leggings": "geometry.armor_impress.leggings",
+        "boots": "geometry.armor_impress.boots"
       },
       "render_controllers": [
-        "controller.render.armor_impress.mannequin"
+        "controller.render.armor_impress.mannequin",
+        "controller.render.armor_impress.helmet",
+        "controller.render.armor_impress.chestplate",
+        "controller.render.armor_impress.leggings",
+        "controller.render.armor_impress.boots"
       ]
     }
   }

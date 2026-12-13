@@ -1,4 +1,5 @@
 import { GameMode, ItemStack, world, system } from "@minecraft/server";
+import { ActionFormData } from "@minecraft/server-ui";
 
 const STARTER_KIT_PROPERTY = "armor_impress:starter_kit_granted";
 const KIT_ITEMS = [
@@ -33,6 +34,25 @@ const ARMOR_SLOTS = [
     property: "armor_impress:wearing_boots",
     label: "botas"
   }
+];
+
+const COLORS = [
+  { name: "Branco", rgb: { red: 0.96, green: 0.96, blue: 0.92 } },
+  { name: "Preto", rgb: { red: 0.12, green: 0.10, blue: 0.13 } },
+  { name: "Cinza", rgb: { red: 0.42, green: 0.45, blue: 0.48 } },
+  { name: "Vermelho", rgb: { red: 0.78, green: 0.12, blue: 0.16 } },
+  { name: "Rosa", rgb: { red: 0.91, green: 0.38, blue: 0.57 } },
+  { name: "Roxo", rgb: { red: 0.45, green: 0.18, blue: 0.68 } },
+  { name: "Azul", rgb: { red: 0.16, green: 0.31, blue: 0.78 } },
+  { name: "Ciano", rgb: { red: 0.15, green: 0.72, blue: 0.79 } },
+  { name: "Verde", rgb: { red: 0.22, green: 0.55, blue: 0.25 } },
+  { name: "Lima", rgb: { red: 0.55, green: 0.77, blue: 0.18 } },
+  { name: "Amarelo", rgb: { red: 0.94, green: 0.78, blue: 0.18 } },
+  { name: "Laranja", rgb: { red: 0.90, green: 0.43, blue: 0.13 } },
+  { name: "Marrom", rgb: { red: 0.43, green: 0.25, blue: 0.14 } },
+  { name: "Dourado", rgb: { red: 0.78, green: 0.59, blue: 0.23 } },
+  { name: "Prata", rgb: { red: 0.69, green: 0.72, blue: 0.75 } },
+  { name: "Magenta", rgb: { red: 0.75, green: 0.16, blue: 0.59 } }
 ];
 
 const warnedAboutSpace = new Set();
@@ -88,9 +108,24 @@ function tryGiveStarterKit(player) {
   tell(player, "Você recebeu uma vez um conjunto completo de armadura de couro.");
 }
 
-/** @param {import("@minecraft/server").Entity} mannequin @param {typeof ARMOR_SLOTS[number]} armorSlot @param {boolean} isWearing */
-function updateArmorVisual(mannequin, armorSlot, isWearing) {
+/**
+ * @param {import("@minecraft/server").Entity} mannequin
+ * @param {typeof ARMOR_SLOTS[number]} armorSlot
+ * @param {boolean} isWearing
+ * @param {import("@minecraft/server").ItemStack | undefined} item
+ */
+function updateArmorVisual(mannequin, armorSlot, isWearing, item) {
   mannequin.setProperty(armorSlot.property, isWearing);
+  if (!item) return;
+
+  const dyeable = item.getComponent("minecraft:dyeable");
+  const color = dyeable?.color ?? dyeable?.defaultColor;
+  if (!color) return;
+
+  const prefix = armorSlot.property.replace("armor_impress:wearing_", "armor_impress:") + "_";
+  mannequin.setProperty(`${prefix}red`, color.red);
+  mannequin.setProperty(`${prefix}green`, color.green);
+  mannequin.setProperty(`${prefix}blue`, color.blue);
 }
 
 /**
@@ -113,7 +148,7 @@ function equipFromHand(player, mannequin, inventory, selectedSlot, held, armorSl
     throw error;
   }
 
-  updateArmorVisual(mannequin, armorSlot, true);
+  updateArmorVisual(mannequin, armorSlot, true, held);
   tell(player, `O ${armorSlot.label} foi equipado no manequim.`);
 }
 
@@ -125,6 +160,11 @@ function equipFromHand(player, mannequin, inventory, selectedSlot, held, armorSl
  * @param {number} selectedSlot
  */
 function removeFromMannequin(player, mannequin, inventory, armorInventory, selectedSlot) {
+  if (inventory.getItem(selectedSlot)) {
+    tell(player, "Selecione um slot vazio na mão antes de retirar uma peça.");
+    return;
+  }
+
   for (const armorSlot of ARMOR_SLOTS) {
     const stored = armorInventory.getItem(armorSlot.inventoryIndex);
     if (!stored) continue;
@@ -137,7 +177,7 @@ function removeFromMannequin(player, mannequin, inventory, armorInventory, selec
       throw error;
     }
 
-    updateArmorVisual(mannequin, armorSlot, false);
+    updateArmorVisual(mannequin, armorSlot, false, undefined);
     tell(player, `O ${armorSlot.label} voltou para sua mão.`);
     return;
   }
@@ -145,34 +185,109 @@ function removeFromMannequin(player, mannequin, inventory, armorInventory, selec
   tell(player, "Este manequim ainda não está usando armadura.");
 }
 
+/**
+ * @param {import("@minecraft/server").Player} player
+ * @param {import("@minecraft/server").Entity} mannequin
+ * @param {import("@minecraft/server").Container} armorInventory
+ */
+async function showEditor(player, mannequin, armorInventory) {
+  const form = new ActionFormData()
+    .title("§dARMOR IMPRESS")
+    .body("Escolha uma peça de couro para personalizar. As alterações também aparecem no manequim.")
+    .button(`Capacete ${armorInventory.getItem(0) ? "§a(equipado)" : "§7(vazio)"}`)
+    .button(`Peitoral ${armorInventory.getItem(1) ? "§a(equipado)" : "§7(vazio)"}`)
+    .button(`Calças ${armorInventory.getItem(2) ? "§a(equipado)" : "§7(vazio)"}`)
+    .button(`Botas ${armorInventory.getItem(3) ? "§a(equipadas)" : "§7(vazias)"}`)
+    .button("Retirar uma peça")
+    .button("Fechar");
+
+  const response = await form.show(player);
+  if (response.canceled || response.selection === 5) return;
+
+  if (response.selection === 4) {
+    const inventory = getContainer(player);
+    if (!inventory) throw new Error("O inventário do jogador não está disponível.");
+    removeFromMannequin(player, mannequin, inventory, armorInventory, player.selectedSlotIndex);
+    return;
+  }
+
+  const armorSlot = ARMOR_SLOTS[response.selection];
+  if (armorSlot) await showColorPicker(player, mannequin, armorInventory, armorSlot);
+}
+
+/**
+ * @param {import("@minecraft/server").Player} player
+ * @param {import("@minecraft/server").Entity} mannequin
+ * @param {import("@minecraft/server").Container} armorInventory
+ * @param {typeof ARMOR_SLOTS[number]} armorSlot
+ */
+async function showColorPicker(player, mannequin, armorInventory, armorSlot) {
+  const item = armorInventory.getItem(armorSlot.inventoryIndex);
+  if (!item) {
+    tell(player, `Equipe primeiro o ${armorSlot.label} segurando-o e tocando no manequim.`);
+    return;
+  }
+
+  const dyeable = item.getComponent("minecraft:dyeable");
+  if (!dyeable) {
+    tell(player, "Esta peça não aceita tingimento.");
+    return;
+  }
+
+  const form = new ActionFormData()
+    .title(`§dCOR: ${armorSlot.label.toUpperCase()}`)
+    .body("Escolha uma cor para a peça:");
+  for (const color of COLORS) form.button(color.name);
+  form.button("« Voltar");
+
+  const response = await form.show(player);
+  if (response.canceled) return;
+  if (response.selection === COLORS.length) {
+    await showEditor(player, mannequin, armorInventory);
+    return;
+  }
+
+  const color = COLORS[response.selection];
+  if (!color) return;
+
+  dyeable.color = color.rgb;
+  armorInventory.setItem(armorSlot.inventoryIndex, item);
+  updateArmorVisual(mannequin, armorSlot, true, item);
+  tell(player, `${armorSlot.label} tingido de ${color.name}.`);
+  await showEditor(player, mannequin, armorInventory);
+}
+
 world.afterEvents.playerInteractWithEntity.subscribe((event) => {
   const mannequin = event.target;
   if (mannequin.typeId !== "armor_impress:mannequin") return;
 
   const player = event.player;
-  try {
-    const inventory = getContainer(player);
-    const armorInventory = getContainer(mannequin);
-    if (!inventory || !armorInventory) {
-      tell(player, "Não foi possível acessar um dos inventários.");
-      return;
+  system.run(() => {
+    try {
+      const inventory = getContainer(player);
+      const armorInventory = getContainer(mannequin);
+      if (!inventory || !armorInventory) {
+        tell(player, "Não foi possível acessar um dos inventários.");
+        return;
+      }
+
+      const selectedSlot = player.selectedSlotIndex;
+      const held = inventory.getItem(selectedSlot);
+      const armorSlot = held && ARMOR_SLOTS.find((slot) => slot.item === held.typeId);
+      if (!held || !armorSlot) {
+        showEditor(player, mannequin, armorInventory).catch((error) => {
+          console.error(`[ARMOR IMPRESS] Falha ao abrir o editor: ${error}`);
+          tell(player, "Não foi possível abrir o editor.");
+        });
+        return;
+      }
+
+      equipFromHand(player, mannequin, inventory, selectedSlot, held, armorSlot, armorInventory);
+    } catch (error) {
+      console.error(`[ARMOR IMPRESS] Falha ao interagir com o manequim: ${error}`);
+      tell(player, "Não foi possível concluir a troca. Nenhuma peça foi descartada.");
     }
-
-    const selectedSlot = player.selectedSlotIndex;
-    const held = inventory.getItem(selectedSlot);
-    if (!held) {
-      removeFromMannequin(player, mannequin, inventory, armorInventory, selectedSlot);
-      return;
-    }
-
-    const armorSlot = ARMOR_SLOTS.find((slot) => slot.item === held.typeId);
-    if (!armorSlot) return;
-
-    equipFromHand(player, mannequin, inventory, selectedSlot, held, armorSlot, armorInventory);
-  } catch (error) {
-    console.error(`[ARMOR IMPRESS] Falha ao interagir com o manequim: ${error}`);
-    tell(player, "Não foi possível concluir a troca. Nenhuma peça foi descartada.");
-  }
+  });
 });
 
 world.afterEvents.playerSpawn.subscribe((event) => {

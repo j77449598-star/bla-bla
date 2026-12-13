@@ -1,0 +1,125 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.armor_impress.helmet",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [0, 1.1, 0]
+      },
+      "bones": [
+        { "name": "root", "pivot": [0, 0, 0] },
+        {
+          "name": "armor_helmet",
+          "parent": "root",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            {
+              "origin": [-4.3, 19.8, -3.3],
+              "size": [8.6, 6.4, 6.6],
+              "uv": [0, 48]
+            },
+            {
+              "origin": [-4.5, 25.8, -3.5],
+              "size": [9, 1, 7],
+              "uv": [0, 56]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.armor_impress.chestplate",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [0, 1.1, 0]
+      },
+      "bones": [
+        { "name": "root", "pivot": [0, 0, 0] },
+        {
+          "name": "armor_chestplate",
+          "parent": "root",
+          "pivot": [0, 14, 0],
+          "cubes": [
+            {
+              "origin": [-5.4, 9.7, -2.4],
+              "size": [10.8, 8.6, 4.8],
+              "uv": [16, 48]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.armor_impress.leggings",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [0, 1.1, 0]
+      },
+      "bones": [
+        { "name": "root", "pivot": [0, 0, 0] },
+        {
+          "name": "armor_leggings",
+          "parent": "root",
+          "pivot": [0, 6, 0],
+          "cubes": [
+            {
+              "origin": [-4.3, 2, -2.3],
+              "size": [3.6, 8, 4.6],
+              "uv": [32, 48]
+            },
+            {
+              "origin": [0.7, 2, -2.3],
+              "size": [3.6, 8, 4.6],
+              "uv": [32, 56]
+            },
+            {
+              "origin": [-5, 9.5, -2.3],
+              "size": [10, 1.4, 4.6],
+              "uv": [40, 48]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.armor_impress.boots",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [0, 1.1, 0]
+      },
+      "bones": [
+        { "name": "root", "pivot": [0, 0, 0] },
+        {
+          "name": "armor_boots",
+          "parent": "root",
+          "pivot": [0, 2, 0],
+          "cubes": [
+            {
+              "origin": [-4.4, 0.2, -2.4],
+              "size": [3.8, 3, 4.8],
+              "uv": [48, 48]
+            },
+            {
+              "origin": [0.6, 0.2, -2.4],
+              "size": [3.8, 3, 4.8],
+              "uv": [48, 56]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -4,24 +4,64 @@
     "controller.render.armor_impress.mannequin": {
       "geometry": "Geometry.default",
       "part_visibility": [
-        {
-          "armor_helmet": "query.property('armor_impress:wearing_helmet')"
-        },
-        {
-          "armor_chestplate": "query.property('armor_impress:wearing_chestplate')"
-        },
-        {
-          "armor_leggings": "query.property('armor_impress:wearing_leggings')"
-        },
-        {
-          "armor_boots": "query.property('armor_impress:wearing_boots')"
-        }
+        { "armor_helmet": "0" },
+        { "armor_chestplate": "0" },
+        { "armor_leggings": "0" },
+        { "armor_boots": "0" }
       ],
       "materials": [
         {
           "*": "Material.default"
         }
       ],
+      "textures": ["Texture.default"]
+    },
+    "controller.render.armor_impress.helmet": {
+      "geometry": "Geometry.helmet",
+      "part_visibility": [{ "armor_helmet": "query.property('armor_impress:wearing_helmet')" }],
+      "materials": [{ "*": "Material.default" }],
+      "color": {
+        "r": "query.property('armor_impress:helmet_red')",
+        "g": "query.property('armor_impress:helmet_green')",
+        "b": "query.property('armor_impress:helmet_blue')",
+        "a": 1
+      },
+      "textures": ["Texture.default"]
+    },
+    "controller.render.armor_impress.chestplate": {
+      "geometry": "Geometry.chestplate",
+      "part_visibility": [{ "armor_chestplate": "query.property('armor_impress:wearing_chestplate')" }],
+      "materials": [{ "*": "Material.default" }],
+      "color": {
+        "r": "query.property('armor_impress:chestplate_red')",
+        "g": "query.property('armor_impress:chestplate_green')",
+        "b": "query.property('armor_impress:chestplate_blue')",
+        "a": 1
+      },
+      "textures": ["Texture.default"]
+    },
+    "controller.render.armor_impress.leggings": {
+      "geometry": "Geometry.leggings",
+      "part_visibility": [{ "armor_leggings": "query.property('armor_impress:wearing_leggings')" }],
+      "materials": [{ "*": "Material.default" }],
+      "color": {
+        "r": "query.property('armor_impress:leggings_red')",
+        "g": "query.property('armor_impress:leggings_green')",
+        "b": "query.property('armor_impress:leggings_blue')",
+        "a": 1
+      },
+      "textures": ["Texture.default"]
+    },
+    "controller.render.armor_impress.boots": {
+      "geometry": "Geometry.boots",
+      "part_visibility": [{ "armor_boots": "query.property('armor_impress:wearing_boots')" }],
+      "materials": [{ "*": "Material.default" }],
+      "color": {
+        "r": "query.property('armor_impress:boots_red')",
+        "g": "query.property('armor_impress:boots_green')",
+        "b": "query.property('armor_impress:boots_blue')",
+        "a": 1
+      },
       "textures": ["Texture.default"]
     }
   }

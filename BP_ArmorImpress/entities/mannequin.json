@@ -26,6 +26,78 @@
           "type": "bool",
           "default": false,
           "client_sync": true
+        },
+        "armor_impress:helmet_red": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.63,
+          "client_sync": true
+        },
+        "armor_impress:helmet_green": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.38,
+          "client_sync": true
+        },
+        "armor_impress:helmet_blue": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.25,
+          "client_sync": true
+        },
+        "armor_impress:chestplate_red": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.63,
+          "client_sync": true
+        },
+        "armor_impress:chestplate_green": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.38,
+          "client_sync": true
+        },
+        "armor_impress:chestplate_blue": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.25,
+          "client_sync": true
+        },
+        "armor_impress:leggings_red": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.63,
+          "client_sync": true
+        },
+        "armor_impress:leggings_green": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.38,
+          "client_sync": true
+        },
+        "armor_impress:leggings_blue": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.25,
+          "client_sync": true
+        },
+        "armor_impress:boots_red": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.63,
+          "client_sync": true
+        },
+        "armor_impress:boots_green": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.38,
+          "client_sync": true
+        },
+        "armor_impress:boots_blue": {
+          "type": "float",
+          "range": [0, 1],
+          "default": 0.25,
+          "client_sync": true
         }
       }
     },
@@ -73,7 +145,7 @@
       "minecraft:interact": {
         "interactions": [
           {
-            "interact_text": "armor_impress.tap"
+            "interact_text": "armor_impress.edit"
           }
         ]
       }
