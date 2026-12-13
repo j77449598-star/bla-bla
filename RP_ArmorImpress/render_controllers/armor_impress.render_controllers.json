@@ -1,0 +1,28 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.armor_impress.mannequin": {
+      "geometry": "Geometry.default",
+      "part_visibility": [
+        {
+          "armor_helmet": "query.property('armor_impress:wearing_helmet')"
+        },
+        {
+          "armor_chestplate": "query.property('armor_impress:wearing_chestplate')"
+        },
+        {
+          "armor_leggings": "query.property('armor_impress:wearing_leggings')"
+        },
+        {
+          "armor_boots": "query.property('armor_impress:wearing_boots')"
+        }
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": ["Texture.default"]
+    }
+  }
+}

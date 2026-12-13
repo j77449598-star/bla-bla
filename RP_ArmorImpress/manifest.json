@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ARMOR IMPRESS - Recursos",
+    "description": "Geometria e texturas próprias do manequim ARMOR IMPRESS.",
+    "uuid": "2ba482ba-0a71-4eae-b908-03d067c1d0fd",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4c3a4a01-bf8c-4200-a29f-ffa736711bd9",
+      "version": [1, 0, 0]
+    }
+  ]
+}

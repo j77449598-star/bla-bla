@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "armor_impress:mannequin",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/armor_impress_mannequin"
+      },
+      "geometry": {
+        "default": "geometry.armor_impress.mannequin"
+      },
+      "render_controllers": [
+        "controller.render.armor_impress.mannequin"
+      ]
+    }
+  }
+}

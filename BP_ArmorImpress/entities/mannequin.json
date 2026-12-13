@@ -1,0 +1,82 @@
+{
+  "format_version": "1.20.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "armor_impress:mannequin",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "armor_impress:wearing_helmet": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "armor_impress:wearing_chestplate": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "armor_impress:wearing_leggings": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "armor_impress:wearing_boots": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": ["armor_impress", "inanimate"]
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:collision_box": {
+        "width": 0.55,
+        "height": 1.9
+      },
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:movement": {
+        "value": 0
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:inventory": {
+        "inventory_size": 4,
+        "container_type": "inventory",
+        "private": true,
+        "restrict_to_owner": false
+      },
+      "minecraft:nameable": {},
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": false
+          }
+        ]
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "interact_text": "armor_impress.tap"
+          }
+        ]
+      }
+    }
+  }
+}

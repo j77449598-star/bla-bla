@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "ARMOR IMPRESS",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "armor_impress": {
+      "textures": "textures/items/armor_impress"
+    }
+  }
+}

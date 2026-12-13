@@ -1,0 +1,23 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "armor_impress:armor_impress",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "ARMOR IMPRESS"
+      },
+      "minecraft:icon": {
+        "texture": "armor_impress"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:entity_placer": {
+        "entity": "armor_impress:mannequin"
+      }
+    }
+  }
+}
